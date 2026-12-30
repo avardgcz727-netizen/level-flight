@@ -6,7 +6,9 @@
 
 | Check | Result |
 | --- | --- |
-| Rust test suite | 33 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection and DNS-over-HTTPS. |
+| Rust test suite | 36 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection, DNS-over-HTTPS, search, removal confirmation and cancellation. |
+| Profiles and updates | Updated an existing installation with two encrypted test profiles. Imported SQLite and text files through the Android picker, searched the list, confirmed removal of one entry and reopened the app. |
+| Cancel a subscription download | A local test server accepted the connection and deliberately stalled. After switching tabs and tapping Cancel, the server saw the socket close before the timeout. The existing profiles remained available. |
 | Backup at startup | With the original profile unreachable, the VPN connected through the backup. A TCP exchange, the manual HTTPS check and the download test all used the backup. |
 | Lost DNS during a session | When the first profile could still handle HTTPS but its DNS endpoint stopped responding, the app switched to the backup and cleared the old latency result. The next TCP exchange succeeded without restarting the VPN. |
 | Android 15 emulator, x86-64 | Installed the signed build, opened the app in English and Russian and verified that saved profiles survived an update. |
@@ -25,7 +27,11 @@ The fingerprint identifies the signing key. The separate [SHA-256 file](../SHA25
 
 ## Результаты проверки
 
-Прошли все 33 теста Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+Прошли все 36 тестов Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+
+После обновления сохранились оба зашифрованных тестовых профиля. Через системное окно Android импортированы база SQLite и текстовый файл. Проверены поиск, подтверждение удаления, перезапуск приложения и отключение VPN из уведомления.
+
+В тесте отмены загрузки локальный сервер принял подключение и задержал ответ. После смены вкладки и нажатия «Отменить» сервер зафиксировал закрытие соединения до истечения тайм-аута. Сохранённые профили остались на месте.
 
 При недоступном основном профиле через резерв прошли передача данных, ручная проверка HTTPS и замер скорости. В отдельном тесте во время работы VPN оборвалась только связь с DNS. Приложение переключилось на резерв, убрало старое значение задержки и передало данные без перезапуска VPN.
 

@@ -15,6 +15,8 @@
 
 ## Manage profiles
 
+You can switch tabs while importing profiles, updating subscriptions or testing a connection. Tap **Cancel** above the navigation bar to stop the operation. Cancelling a download leaves saved profiles in place. The VPN stays connected if you stop a speed test.
+
 Open **Profiles → Add profiles** to import another source. Use **All profiles** to search, select and remove entries. A subscription refresh adds new configurations and skips duplicates. Remove obsolete entries manually. An entry can reappear if the subscription still includes it.
 
 - Import one link per line, a Base64 list, a JSON object or array, or JSON with `outbounds`. Compatible SQLite files need `groups` and `profiles` tables with `outbound_json` profile data. Import subscription links separately.
