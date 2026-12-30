@@ -6,7 +6,8 @@
 
 | Check | Result |
 | --- | --- |
-| Rust test suite | 36 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection, DNS-over-HTTPS, search, removal confirmation and cancellation. |
+| Rust test suite | 37 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection, DNS-over-HTTPS, search, removal confirmation and cancellation. |
+| Startup retry | A test server refused the first check on the second route. With no backup configured, the app retried that route once and kept the first route in place. |
 | Profiles and updates | Updated an existing installation with two encrypted test profiles. Imported SQLite and text files through the Android picker, searched the list, confirmed removal of one entry and reopened the app. |
 | Cancel a subscription download | A local test server accepted the connection and deliberately stalled. After switching tabs and tapping Cancel, the server saw the socket close before the timeout. The existing profiles remained available. |
 | Backup at startup | With the original profile unreachable, the VPN connected through the backup. A TCP exchange, the manual HTTPS check and the download test all used the backup. |
@@ -27,7 +28,9 @@ The fingerprint identifies the signing key. The separate [SHA-256 file](../SHA25
 
 ## Результаты проверки
 
-Прошли все 36 тестов Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+Прошли все 37 тестов Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+
+В тесте запуска без резерва сервер второго канала отклонил первую проверку. Приложение автоматически повторило её на этом канале. Повторно проверять исправный первый канал не потребовалось.
 
 После обновления сохранились оба зашифрованных тестовых профиля. Через системное окно Android импортированы база SQLite и текстовый файл. Проверены поиск, подтверждение удаления, перезапуск приложения и отключение VPN из уведомления.
 
