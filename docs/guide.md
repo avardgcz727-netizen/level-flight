@@ -2,7 +2,7 @@
 
 [Русский](guide.ru.md) · [Privacy](../privacy.md) · [Third-party notices](../LICENSES.md)
 
-**Version 1.0.0** runs on Android 8 or later on ARM64 and x86-64 devices. Install the APK from [Releases](../../../releases/latest). The package name is `app.levelflight`. You need your own server profile or subscription.
+**Version 1.0.0** runs on Android 8 or later on ARM64 and x86-64 devices. Look for **LevelFlight.apk** under **Assets** in [Releases](https://github.com/avardgcz727-netizen/level-flight/releases). The package name is `app.levelflight`. You need your own server profile or subscription.
 
 ## Connect for the first time
 
@@ -25,7 +25,13 @@ Open **Profiles → Add profiles** to import another source. Use **All profiles*
 
 On **Home**, tap **Add second route** and select its profile. In VPN mode on Android 10 or later, open **Apps on route two** and select at least one installed app. Other apps and connections whose owner Android cannot identify use the first route. Both routes use the first route for VPN DNS.
 
-In **Settings**, choose a network and an optional backup profile for each route. Wi-Fi or mobile data must already have IPv4 connectivity. Some phones cannot keep both networks active. A backup uses the same network and takes over new connections after a failed check. Reconnect to retry the original profile.
+In **Settings**, choose a network and an optional backup profile for each route. Wi-Fi or mobile data must already have IPv4 connectivity. Some phones cannot keep both networks active.
+
+### When a backup takes over
+
+The app tests HTTPS when you connect and about every 90 seconds. In VPN mode it also tests DNS on route one. If a check fails, the app tries your backup on the same network. Only a backup that passes the required checks can take over.
+
+Look for **Backup** and the active profile name on **Home**. **Check** and **Speed test** now use that profile. A switch clears the previous result. New connections use the backup, so you may need to reload an open page. Disconnect and reconnect to try the original profile again.
 
 ## Use a local proxy
 
@@ -42,4 +48,4 @@ To send selected domains on port 2080 to the second route, enter comma-separated
 
 Start with one route on **Auto**. If the HTTPS check fails, try another profile. A DNS error means the first route could not complete its DNS check. If a running connection becomes unstable, the service keeps the tunnel open and checks again.
 
-Use the speed test to estimate download throughput through the selected profile. It requests 2 MB from Cloudflare and may request another 1 MiB from OVHcloud if the first test fails. The result can vary by server and network.
+**Speed test** measures a separate download. It requests 2 MB from Cloudflare and may request another 1 MiB from OVHcloud if the first test fails. The live counters show traffic relayed for other apps. They can stay at zero during the test.

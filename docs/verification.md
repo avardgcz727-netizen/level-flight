@@ -6,7 +6,9 @@
 
 | Check | Result |
 | --- | --- |
-| Rust test suite | 28 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection and DNS-over-HTTPS. |
+| Rust test suite | 33 tests passed. Includes local Hysteria2 sessions with and without Salamander, WebSocket over TLS, VLESS, Trojan, HTTP CONNECT, SOCKS5, hostname validation, backup selection and DNS-over-HTTPS. |
+| Backup at startup | With the original profile unreachable, the VPN connected through the backup. A TCP exchange, the manual HTTPS check and the download test all used the backup. |
+| Lost DNS during a session | When the first profile could still handle HTTPS but its DNS endpoint stopped responding, the app switched to the backup and cleared the old latency result. The next TCP exchange succeeded without restarting the VPN. |
 | Android 15 emulator, x86-64 | Installed the signed build, opened the app in English and Russian and verified that saved profiles survived an update. |
 | Two-route VPN | A test app and a separate TCP client sent the same payload. Two independent test endpoints each received one request and returned the expected reply. Each route showed 8 bytes sent and 17 bytes received. |
 | Local proxy | Both ports relayed an HTTP CONNECT request after the status changed to Connected. |
@@ -23,6 +25,8 @@ The fingerprint identifies the signing key. The separate [SHA-256 file](../SHA25
 
 ## Результаты проверки
 
-Прошли все 28 тестов Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+Прошли все 33 теста Rust. В эмуляторе Android 15 проверены установка и обновление, русский и английский интерфейсы, сохранение профилей, раздельная передача данных через два канала VPN, локальный прокси и резервный источник тестовой загрузки. В проверке двух каналов отдельное тестовое приложение и второй клиент передали по 8 байт и получили по 17 байт через разные серверы.
+
+При недоступном основном профиле через резерв прошли передача данных, ручная проверка HTTPS и замер скорости. В отдельном тесте во время работы VPN оборвалась только связь с DNS. Приложение переключилось на резерв, убрало старое значение задержки и передало данные без перезапуска VPN.
 
 Подписи APK v2 и v3 проверены. Сборка содержит библиотеки ARM64 и x86-64. Тесты на физическом телефоне, в сотовой сети и при одновременной работе Wi-Fi и мобильной сети не проводились. Скорость зависит от вашего устройства и провайдера.
