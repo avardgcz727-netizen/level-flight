@@ -38,4 +38,6 @@ Supports Hysteria2 with optional Salamander, Trojan and VLESS with TLS over TCP 
 
 [Release notes](CHANGELOG.md) · [Test results](docs/verification.md) · [SHA-256](SHA256SUMS.txt) · [Third-party notices](LICENSES.md)
 
-This repository distributes the Android APK and documentation. The application source and signing keys are private. The screenshots use test profiles on Android 15. Please keep subscription URLs, passwords and server details out of public issues.
+Rust handles connections, profile storage, import, the VPN service and screen behavior. A small Java bridge passes Android lifecycle and input events to Rust. The application source and signing keys are private.
+
+The [Releases page](https://github.com/avardgcz727-netizen/level-flight/releases) lists public builds. If it is empty, the APK is not yet available for download. The screenshots use test profiles on Android 15. Please keep subscription URLs, passwords and server details out of public issues.
