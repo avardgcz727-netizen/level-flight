@@ -1,7 +1,7 @@
 <p align="center"><img src="media/mark.svg" width="82" alt=""></p>
 <h1 align="center">Level Flight</h1>
 <p align="center">Два канала для приложений Android. Сетевое ядро на Rust.</p>
-<p align="center"><a href="../../releases/latest/download/LevelFlight.apk"><b>Скачать APK</b></a> · <a href="docs/guide.ru.md">Инструкция</a> · <a href="README.md">English</a> · <a href="privacy.ru.md">Конфиденциальность</a></p>
+<p align="center"><a href="https://github.com/avardgcz727-netizen/level-flight/releases"><b>Выпуски для Android</b></a> · <a href="docs/guide.ru.md">Инструкция</a> · <a href="README.md">English</a> · <a href="privacy.ru.md">Конфиденциальность</a></p>
 
 Оставьте браузер на основном канале, а загрузки отправьте через второй. Для каждого канала можно выбрать свой профиль, сеть и резервный сервер. Для начала хватит одного профиля.
 
@@ -13,7 +13,7 @@
 
 ## Первое подключение
 
-1. Установите [подписанный APK](../../releases/latest). Понадобится свой профиль или подписка. В приложении нет встроенных серверов и паролей.
+1. Ищите **LevelFlight.apk** в списке **Assets** на [странице выпусков](https://github.com/avardgcz727-netizen/level-flight/releases). Установите подписанный APK и подготовьте свой профиль или подписку. В приложении нет встроенных серверов и паролей.
 2. Нажмите **Импорт**, вставьте ссылку или выберите файл. Нажмите **Проверить** в карточке основного канала.
 3. Нажмите **Подключить** и разрешите создание VPN в Android. Чтобы выбрать другой профиль для отдельных приложений, нажмите **Второй канал**.
 

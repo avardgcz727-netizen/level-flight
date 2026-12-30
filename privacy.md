@@ -17,7 +17,7 @@ Level Flight runs on your device. It has no account system, advertising SDK or a
 | You import or refresh a subscription | The app requests the full HTTPS URL directly, outside its own tunnel. The provider can see your connecting IP address and any token in the URL. |
 | You connect or test a route | Android can resolve the server hostname through the system resolver. The selected server receives the connection, authentication data and destination addresses. A backup server may receive the same when tested or used. |
 | At connection start, roughly every 90 seconds while active, and on a manual HTTPS check | Each tested route requests `www.gstatic.com/generate_204` over HTTPS. Failed checks can trigger retries. |
-| In VPN mode | The app tests DNS before starting. It sends intercepted UDP port 53 queries over HTTPS to Cloudflare at `cloudflare-dns.com` through the primary route, including queries from secondary apps. |
+| In VPN mode | The app checks DNS for `www.gstatic.com` before connecting, about every 90 seconds and before switching the primary route to a backup. DNS checks and intercepted UDP port 53 queries go to Cloudflare at `cloudflare-dns.com` over HTTPS through the primary route, including queries from secondary apps. |
 | You run a speed test | The selected profile requests 2 MB from `speed.cloudflare.com`. On failure it tries 1 MiB from `proof.ovh.net`. |
 
 Test services see the exit IP address of the tested route. A relay operator can see traffic timing, volume and any unencrypted content. Plain SOCKS5 and HTTP proxy connections do not encrypt the link to the server by themselves. Use trusted providers and HTTPS.

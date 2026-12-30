@@ -1,7 +1,7 @@
 <p align="center"><img src="media/mark.svg" width="82" alt=""></p>
 <h1 align="center">Level Flight</h1>
 <p align="center">Two routes for your Android apps, with a Rust networking core.</p>
-<p align="center"><a href="../../releases/latest/download/LevelFlight.apk"><b>Download APK</b></a> · <a href="docs/guide.md">Quick start</a> · <a href="README.ru.md">Русский</a> · <a href="privacy.md">Privacy</a></p>
+<p align="center"><a href="https://github.com/avardgcz727-netizen/level-flight/releases"><b>Android releases</b></a> · <a href="docs/guide.md">Quick start</a> · <a href="README.ru.md">Русский</a> · <a href="privacy.md">Privacy</a></p>
 
 Keep your browser on one connection and send a download app through another. Level Flight lets you pick a profile, a network and a backup for each route. Start with one profile and add the second when you need it.
 
@@ -13,7 +13,7 @@ Keep your browser on one connection and send a download app through another. Lev
 
 ## Get connected
 
-1. Install the [signed Android APK](../../releases/latest). Bring a profile or subscription from your provider. No servers or credentials are bundled.
+1. Look for **LevelFlight.apk** under **Assets** in [Releases](https://github.com/avardgcz727-netizen/level-flight/releases). Install the signed APK and have your own profile or subscription ready. No servers or credentials are bundled.
 2. Tap **Import**, paste a link or open a file, and run **Check** on the primary route.
 3. Tap **Connect** and approve Android’s VPN prompt. Use **Add second route** to choose a different profile for selected apps.
 
